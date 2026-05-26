@@ -1,0 +1,7 @@
+target/
+.mvn/apache-maven-*/
+.DS_Store
+*.class
+*.log
+.idea/
+*.iml

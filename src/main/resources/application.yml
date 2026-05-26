@@ -1,0 +1,39 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5438/banking
+    username: postgres
+    password: postgres
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+  cache:
+    type: caffeine
+    cache-names: users
+    caffeine:
+      spec: maximumSize=1000,expireAfterWrite=60s
+
+server:
+  error:
+    include-message: always
+
+app:
+  jwt:
+    secret: "MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY="
+    expiration: 3600000
+  balance:
+    accrual-rate: 0.10
+    max-multiplier: 2.07
+
+
+
+logging:
+  level:
+    com.example.banking: INFO
+
+    
